@@ -1,0 +1,841 @@
+:root {
+    --cream-mix: 1;
+    --sidebar-w: 240px;
+
+    --pink-light: #fff3f5;
+    --pink-pale: #f8e5ea;
+    --pink-main: #d9829b;
+    --pink-deep: #bd637f;
+    --wine: #49333d;
+    --text-main: #42343a;
+    --text-sub: #79676e;
+    --white: #fffdfd;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* 全体設定 */
+body {
+    font-family:
+        "Yu Mincho",
+        "Hiragino Mincho ProN",
+        "Noto Serif JP",
+        serif;
+
+    line-height: 1.8;
+    color: #42343a;
+    background-color: #fff3f5;
+
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+}
+
+/* サイドバー */
+.side-panel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--sidebar-w);
+    height: 100vh;
+
+    background-color: #f8e5ea;
+    color: #49333d;
+
+    padding: 36px 24px;
+    box-sizing: border-box;
+    z-index: 100;
+
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+
+    transform: translateX(-100%);
+    opacity: 0;
+    pointer-events: none;
+
+    transition:
+        transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.45s ease;
+}
+
+.side-panel.is-visible {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.side-troupe {
+    font-size: 0.75rem;
+    color: #bd637f;
+    letter-spacing: 0.1em;
+    margin: 0 0 6px;
+    font-family: "Yu Gothic", sans-serif;
+}
+
+.side-title {
+    font-size: 1.6rem;
+    font-weight: bold;
+    letter-spacing: 0.12em;
+    color: #49333d;
+    border-bottom: 1px solid rgba(73, 51, 61, 0.22);
+    padding-bottom: 14px;
+}
+
+/* サイドバーメニュー */
+#siteNav {
+    background: transparent;
+    padding: 0;
+    overflow: visible;
+}
+
+#navList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+#navList a,
+#navList a:link,
+#navList a:visited {
+    position: relative;
+    color: #49333d;
+    text-decoration: none;
+    font-family: "Yu Gothic", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding-left: 16px;
+    transition: color 0.2s ease;
+}
+
+#navList a::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    color: #bd637f;
+    transition: opacity 0.2s ease;
+}
+
+#navList a:hover,
+#navList a.is-active {
+    color: #bd637f;
+}
+
+#navList a:hover::before,
+#navList a.is-active::before {
+    opacity: 1;
+}
+
+/* メインビジュアル */
+.hero-navy {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
+
+    background: linear-gradient(
+        135deg,
+        #fff8f9 0%,
+        #f8e5ea 55%,
+        #f1d5df 100%
+    );
+
+    color: #49333d;
+    text-align: center;
+    padding: 60px 20px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.hero-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.troupe-name {
+    font-size: 1.1em;
+    letter-spacing: 0.15em;
+    margin-bottom: 5px;
+    color: #bd637f;
+    font-family: "Yu Gothic", sans-serif;
+}
+
+.play-title {
+    font-size: 2.5em;
+    margin: 10px 0;
+    letter-spacing: 0.16em;
+    color: #49333d;
+    font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+    font-weight: 500;
+}
+
+.catchphrase {
+    font-size: 1.1em;
+    margin-bottom: 20px;
+    color: #795866;
+}
+
+.date-summary {
+    font-family: sans-serif;
+    font-weight: bold;
+    margin-bottom: 25px;
+    color: #725c65;
+}
+
+/* 予約ボタン */
+.btn-reserve {
+    display: inline-block;
+    background-color: #c96f8b;
+    color: #ffffff;
+    padding: 12px 30px;
+    text-decoration: none;
+    font-family: sans-serif;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: background 0.3s;
+}
+
+.btn-reserve:hover {
+    background-color: #a94e6c;
+}
+
+/* メインコンテンツ */
+main {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: #fffdfd;
+    color: #42343a;
+    box-shadow: 0 4px 20px rgba(130, 75, 95, 0.08);
+    box-sizing: border-box;
+    transition: margin-left 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 1280px) {
+    body.has-sidebar main,
+    body.has-sidebar footer {
+        margin-left: var(--sidebar-w);
+    }
+}
+
+section {
+    margin-bottom: 50px;
+}
+
+h2 {
+    text-align: center;
+    font-size: 1.6em;
+    color: #49333d;
+    border-bottom: 1px solid #d9829b;
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+    letter-spacing: 0.1em;
+    font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+    font-weight: 500;
+}
+
+h3 {
+    font-size: 1.1em;
+    color: #bd637f;
+    margin-top: 20px;
+}
+
+.story-text {
+    text-align: center;
+}
+
+/* グッズ */
+.goods {
+    text-align: center;
+    font-size: 1.15rem;
+    letter-spacing: 0.08em;
+    color: #49333d;
+    padding: 18px 0;
+}
+
+/* キャスト */
+.cast-list {
+    list-style: none;
+    padding: 0;
+}
+
+.cast-list li {
+    padding: 6px 0;
+    border-bottom: 1px dotted #ead5dc;
+}
+
+/* 日程表 */
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: sans-serif;
+    margin-bottom: 10px;
+}
+
+.schedule-table th,
+.schedule-table td {
+    border: 1px solid #ead5dc;
+    padding: 12px;
+    text-align: center;
+}
+
+.schedule-table th {
+    background-color: #bd7890;
+    color: #ffffff;
+}
+
+.schedule-table td {
+    color: #42343a;
+}
+
+.note {
+    font-size: 0.85em;
+    color: #79676e;
+    font-family: sans-serif;
+}
+
+/* 会場 */
+.venue-box {
+    background-color: #fff4f6;
+    padding: 15px 20px;
+    border-left: 4px solid #d9829b;
+    margin-top: 20px;
+    font-family: sans-serif;
+    color: #42343a;
+}
+
+/* チケット */
+.ticket-pricing {
+    margin: 24px 0;
+    font-family: sans-serif;
+    color: #49333d;
+}
+
+.pricing-main {
+    font-size: 1.35rem;
+    font-weight: bold;
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+}
+
+.pricing-note {
+    font-size: 0.9rem;
+    color: #79676e;
+    line-height: 1.6;
+}
+
+.reserve-area {
+    text-align: center;
+    background-color: #fff0f3;
+    padding: 25px;
+    border-radius: 6px;
+    margin-top: 20px;
+    font-family: sans-serif;
+    color: #49333d;
+}
+
+.btn-reserve-large {
+    display: inline-block;
+    background-color: #c96f8b;
+    color: #ffffff;
+    padding: 15px 40px;
+    font-size: 1.1em;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 10px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-reserve-large:hover {
+    background-color: #a94e6c;
+}
+
+/* フッター */
+footer {
+    background-color: #49333d;
+    color: #f8e5ea;
+    text-align: center;
+    padding: 25px 15px;
+    font-family: sans-serif;
+    font-size: 0.85em;
+    box-sizing: border-box;
+    transition: margin-left 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* SNS */
+.sns-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.sns-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #fff;
+    font-family: sans-serif;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.sns-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+    opacity: 0.95;
+}
+
+.sns-btn:active {
+    transform: translateY(0);
+}
+
+.sns-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sns-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.sns-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+    text-align: left;
+}
+
+.sns-name {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.sns-handle {
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+/* SNS固有カラー */
+.sns-btn--x {
+    background: #0f1419;
+}
+
+.sns-btn--instagram {
+    background: linear-gradient(
+        45deg,
+        #f09433 0%,
+        #e6683c 25%,
+        #dc2743 50%,
+        #cc2366 75%,
+        #bc1888 100%
+    );
+}
+
+.sns-btn--note {
+    background: #41c9b4;
+    color: #0b2e28;
+}
+
+/* ブログ */
+.blog-scroll-box {
+    max-height: 300px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background-color: #fff8f9;
+    border: 1px solid #efdce2;
+    border-left: 4px solid #d9829b;
+    padding: 0 20px;
+    margin-top: 14px;
+    box-sizing: border-box;
+    scrollbar-gutter: stable;
+}
+
+.blog-scroll-box:focus-visible {
+    outline: 2px solid #d9829b;
+    outline-offset: 2px;
+}
+
+.blog-news-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.blog-news-item {
+    border-bottom: 1px dotted #ead5dc;
+}
+
+.blog-news-item:last-child {
+    border-bottom: none;
+}
+
+.blog-news-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 15px 4px;
+    color: #42343a;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.blog-news-link:hover {
+    background-color: rgba(217, 130, 155, 0.08);
+}
+
+.blog-news-left {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    min-width: 0;
+}
+
+.blog-news-date {
+    font-family: sans-serif;
+    font-size: 0.85rem;
+    color: #79676e;
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+}
+
+.blog-tag {
+    display: inline-block;
+    padding: 1px 8px;
+    background-color: #fcebf0;
+    border: 1px solid #d99aae;
+    color: #92546a;
+    font-family: sans-serif;
+    font-size: 0.72rem;
+    font-weight: bold;
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+}
+
+.blog-news-title {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #49333d;
+    transition: color 0.2s ease;
+}
+
+.blog-news-link:hover .blog-news-title {
+    color: #bd637f;
+}
+
+.blog-more-label {
+    font-family: sans-serif;
+    font-size: 0.82rem;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    color: #bd637f;
+    border-bottom: 1px solid #d9829b;
+    padding-bottom: 1px;
+    flex-shrink: 0;
+    transition: transform 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.blog-news-link:hover .blog-more-label {
+    color: #a94e6c;
+    border-bottom-color: #a94e6c;
+    transform: translateX(3px);
+}
+
+/* スクロールバー */
+.blog-scroll-box::-webkit-scrollbar {
+    width: 6px;
+}
+
+.blog-scroll-box::-webkit-scrollbar-thumb {
+    background-color: rgba(189, 99, 127, 0.45);
+    border-radius: 3px;
+}
+
+.blog-scroll-box::-webkit-scrollbar-track {
+    background-color: rgba(217, 130, 155, 0.08);
+}
+
+/* 詳細ページ */
+.article-page-body {
+    background-color: #fff3f5;
+    color: #42343a;
+    margin: 0;
+    padding: 0;
+}
+
+.article-container {
+    max-width: 780px;
+    margin: 40px auto;
+    padding: 36px 32px;
+    background-color: #fffdfd;
+    box-shadow: 0 4px 20px rgba(130, 75, 95, 0.08);
+    box-sizing: border-box;
+}
+
+.article-back-top {
+    margin-bottom: 24px;
+    font-family: sans-serif;
+    font-size: 0.88rem;
+}
+
+.article-back-link {
+    color: #bd637f;
+    text-decoration: none;
+    border-bottom: 1px solid #d9829b;
+    padding-bottom: 2px;
+    font-weight: bold;
+}
+
+.article-back-link:hover {
+    color: #a94e6c;
+    border-bottom-color: #a94e6c;
+}
+
+.article-header {
+    border-bottom: 1px solid #d9829b;
+    padding-bottom: 18px;
+    margin-bottom: 28px;
+}
+
+.article-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: sans-serif;
+    font-size: 0.85rem;
+    color: #79676e;
+    margin-bottom: 10px;
+}
+
+.article-title {
+    margin: 0;
+    font-size: 1.65rem;
+    line-height: 1.45;
+    color: #49333d;
+}
+
+.article-body p {
+    margin: 0 0 18px;
+    font-size: 1rem;
+    line-height: 1.9;
+}
+
+.article-footer-nav {
+    margin-top: 36px;
+    padding-top: 20px;
+    border-top: 1px dotted #ead5dc;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    font-family: sans-serif;
+    font-size: 0.9rem;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 900px) {
+    .side-panel {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: auto;
+        padding: 12px 16px;
+        gap: 10px;
+        transform: translateY(-100%);
+        opacity: 0;
+        pointer-events: none;
+        box-shadow: 0 4px 16px rgba(73, 51, 61, 0.12);
+    }
+
+    .side-panel.is-visible {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .side-title {
+        font-size: 1.2rem;
+        padding-bottom: 8px;
+    }
+
+    #navList {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+    }
+
+    .blog-scroll-box {
+        max-height: 260px;
+        padding: 0 14px;
+    }
+
+    .blog-news-link {
+        align-items: flex-start;
+        gap: 10px;
+        padding: 14px 2px;
+    }
+
+    .article-container {
+        margin: 16px;
+        padding: 24px 18px;
+    }
+
+    .article-title {
+        font-size: 1.3rem;
+    }
+}
+
+/* フォーカス表示 */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid #d9829b;
+    outline-offset: 2px;
+}
+
+
+/* ===== デザイン上書き：この全文を style.css の一番下に貼り付ける ===== */
+:root {
+    --blue: #0f7fb5;
+    --sky: #5cc4ee;
+    --pink: #e4508a;
+    --yellow: #ffd500;
+    --ink: #13213f;
+    --line: #cfeaf8;
+    --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10'%3E%3Cpath d='M0 5Q10 0 20 5T40 5' fill='none' stroke='%235cc4ee' stroke-width='2.5'/%3E%3C/svg%3E");
+}
+
+body, .article-page-body { background: #fff; color: var(--ink); }
+body, .play-title, h2 {
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+}
+
+/* メインビジュアル：水色からつながる糸 */
+.hero-navy { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20320%20200%27%20preserveAspectRatio%3D%27none%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23e4508a%27%20stroke-width%3D%272%27%3E%3Cpath%20vector-effect%3D%27non-scaling-stroke%27%20d%3D%27M-5%2040C70%200%2090%2070%2040%2080S0%2030%2060%2025C200-10%20330%2060%20260%20180C200%20195%20210%20140%20270%20150S300%20200%20325%20160%27/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat, linear-gradient(180deg, #cdeefb 0%, #e6f7fd 65%, #fff 100%); }
+.troupe-name, .play-title, .catchphrase { color: var(--blue); }
+.play-title, .catchphrase, .troupe-name { font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif; }
+.play-title { font-weight: 600; }
+.date-summary { display: none; }
+
+/* 本文と見出し */
+main, .article-container { background: #fff; color: var(--ink); box-shadow: none; }
+h2 {
+    color: var(--blue);
+    font-weight: 900;
+    border-bottom: 0;
+    padding-bottom: 11px;
+    background: var(--wave) center bottom / 40px 10px repeat-x;
+}
+h3, .article-title { color: var(--blue); }
+
+/* サイドバー */
+.side-panel { background: #fff; color: var(--ink); border-right: 3px solid var(--sky); }
+.side-troupe, .side-title { color: var(--blue); }
+.side-title { font-weight: 900; border-bottom-color: var(--line); }
+#navList a, #navList a:link, #navList a:visited { color: var(--ink); font-weight: 700; }
+#navList a:hover, #navList a.is-active { color: var(--blue); }
+#navList a::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    top: 50%;
+    margin-top: -4px;
+    border-radius: 50%;
+    background: var(--pink);
+}
+
+/* 表・会場・チケット */
+.schedule-table th { background: var(--blue); border-color: var(--blue); }
+.schedule-table th, .schedule-table td { border-color: var(--line); }
+.schedule-table td, .note, .pricing-note { color: var(--ink); }
+.venue-box { background: #eef9fe; border-left-color: var(--blue); color: var(--ink); }
+.ticket-pricing, .goods, .reserve-area { color: var(--ink); }
+.reserve-area { background: var(--yellow); border-radius: 24px; }
+.btn-reserve, .btn-reserve-large { background: var(--pink); border-radius: 999px; }
+.btn-reserve:hover, .btn-reserve-large:hover { background: var(--ink); }
+
+/* SNS */
+.sns-btn { border-radius: 999px; box-shadow: none; }
+.sns-btn:hover { box-shadow: none; }
+.sns-btn--x { background: var(--ink); }
+.sns-btn--instagram { background: var(--pink); }
+.sns-btn--note { background: var(--blue); color: #fff; }
+
+/* キャスト・ブログ */
+.cast-list li, .blog-news-item, .article-footer-nav { border-color: var(--line); }
+.blog-scroll-box { background: #fff; border: 2px solid var(--blue); border-radius: 16px; }
+.blog-news-link, .blog-news-title { color: var(--ink); }
+.blog-news-link:hover { background: #eef9fe; }
+.blog-news-link:hover .blog-news-title { color: var(--blue); }
+.blog-news-date { color: var(--blue); }
+.blog-tag { background: var(--yellow); border-color: var(--yellow); color: var(--ink); border-radius: 999px; }
+.blog-more-label, .article-back-link { color: var(--blue); border-bottom-color: var(--blue); }
+.blog-more-label:hover, .blog-news-link:hover .blog-more-label, .article-back-link:hover { color: var(--pink); border-bottom-color: var(--pink); }
+.article-header { border-bottom-color: var(--blue); }
+.blog-scroll-box::-webkit-scrollbar-thumb { background: var(--blue); }
+.blog-scroll-box::-webkit-scrollbar-track { background: #eef9fe; }
+
+a:focus-visible, button:focus-visible, .blog-scroll-box:focus-visible { outline-color: var(--blue); }
+
+/* フッター */
+footer { background: var(--blue); color: #fff; }
+
+/* スマートフォン */
+@media (max-width: 900px) {
+    .side-panel { border-right: 0; border-bottom: 3px solid var(--sky); }
+}
+
+/* 右の余白を、ページの最後まで伸びる糸（横幅の広い画面のみ） */
+@media (min-width: 1100px) {
+    body { position: relative; }
+    body::after {
+        content: "";
+        position: absolute;
+        top: 80vh;
+        bottom: 0;
+        right: 0;
+        width: min(140px, calc((100vw - 800px) / 2 - 12px));
+        z-index: 3;
+        pointer-events: none;
+        background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27140%27%20height%3D%27600%27%20viewBox%3D%270%200%20140%20600%27%3E%3Cpath%20fill%3D%27none%27%20stroke%3D%27%23e4508a%27%20stroke-width%3D%272%27%20d%3D%27M100%200C100%2090%2020%20120%2025%20210C30%20290%20120%20300%20110%20240C100%20185%2040%20250%2050%20340C60%20430%20130%20430%20115%20510C108%20550%20100%20560%20100%20600%27/%3E%3C/svg%3E") top right / 100% auto repeat-y;
+    }
+}
+
+/* 予約欄：チケット型 */
+.ticket-pricing, .reserve-area { max-width: 520px; margin-left: auto; margin-right: auto; box-sizing: border-box; text-align: center; }
+.ticket-pricing {
+    margin-top: 24px;
+    margin-bottom: 0;
+    padding: 18px 20px;
+    border-radius: 14px 14px 0 0;
+    border-bottom: 2px dashed var(--blue);
+    background: radial-gradient(circle at 0 100%, #fff 14px, #cdeefb 15px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 100%, #fff 14px, #cdeefb 15px) right / 51% 100% no-repeat;
+}
+.reserve-area { margin-top: 0; border-radius: 0 0 14px 14px; background: radial-gradient(circle at 0 0, #fff 14px, #cdeefb 15px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 0, #fff 14px, #cdeefb 15px) right / 51% 100% no-repeat; }
