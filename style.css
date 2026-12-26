@@ -839,3 +839,12 @@ footer { background: var(--blue); color: #fff; }
     background: radial-gradient(circle at 0 100%, #fff 14px, #cdeefb 15px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 100%, #fff 14px, #cdeefb 15px) right / 51% 100% no-repeat;
 }
 .reserve-area { margin-top: 0; border-radius: 0 0 14px 14px; background: radial-gradient(circle at 0 0, #fff 14px, #cdeefb 15px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 0, #fff 14px, #cdeefb 15px) right / 51% 100% no-repeat; }
+/* 地図：画面からはみ出さないようにする */
+.venue-map { max-width: 100%; }
+
+/* スマホ：キャッチコピーを2行にして、地図を小さくする */
+@media (max-width: 600px) {
+    .catch-1, .catch-2 { display: block; }
+    .catch-2 { text-align: right; margin-right: -12px; white-space: nowrap; }
+    .venue-map { display: block; width: 100%; height: 220px; margin: 0 auto 40px; }
+}
